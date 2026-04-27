@@ -23,11 +23,11 @@ The two processes communicate asynchronously through a queue mechanism (specific
 
 ## Alternatives Considered
 
-- **Monolith (single binary)** — Both workloads in the same process. Simpler deployment and local dev, but Chromium failures or resource spikes risk affecting the interactions endpoint. Rejected due to failure isolation requirements.
+- **Monolith (single binary)**: Both workloads in the same process. Simpler deployment and local dev, but Chromium failures or resource spikes risk affecting the interactions endpoint. Rejected due to failure isolation requirements.
 
-- **Monolith with goroutine pool isolation** — Single binary using bounded goroutine pools, memory limits, and strict timeouts to isolate rendering from interactions. Reduces failure blast radius but does not isolate process-level crashes (Chromium subprocess kills, OOM). Rejected as insufficient.
+- **Monolith with goroutine pool isolation**: Single binary using bounded goroutine pools, memory limits, and strict timeouts to isolate rendering from interactions. Reduces failure blast radius but does not isolate process-level crashes (Chromium subprocess kills, OOM). Rejected as insufficient.
 
-- **Split with external rendering service** — Interactions API as a Go binary, rendering as a separate Browserless/Playwright service called via HTTP. Adds an additional deployment surface and external dependency. Rejected for MVP; may be reconsidered if self-hosted Chromium becomes operationally heavy.
+- **Split with external rendering service**: Interactions API as a Go binary, rendering as a separate Browserless/Playwright service called via HTTP. Adds an additional deployment surface and external dependency. Rejected for MVP; may be reconsidered if self-hosted Chromium becomes operationally heavy.
 
 ## Consequences
 
